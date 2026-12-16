@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>気持ちを体で表そう</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <script type="module" src="./app.js"></script>
+</head>
+
+<body>
+
+  <main>
+
+    <!-- =====================================
+         画面① スタート・結果画面
+    ====================================== -->
+
+    <section
+      id="home"
+      class="center-screen celebration"
+      aria-labelledby="title"
+    >
+
+      <!-- 紙吹雪 -->
+      <canvas
+        id="confetti"
+        aria-hidden="true"
+      ></canvas>
+
+      <!-- タイトル -->
+      <h1 id="title">
+        <ruby>気持<rt>きも</rt></ruby>ちを
+        <ruby>体<rt>からだ</rt></ruby>で
+        <ruby>表<rt>あらわ</rt></ruby>そう
+      </h1>
+
+      <!-- ニコニコマーク -->
+      <svg
+        class="smile"
+        viewBox="0 0 200 200"
+        role="img"
+        aria-label="ニコニコマーク"
+      >
+
+        <circle
+          cx="100"
+          cy="100"
+          r="89"
+          fill="#ffdc61"
+          stroke="#e69a31"
+          stroke-width="5"
+        />
+
+        <ellipse
+          cx="69"
+          cy="80"
+          rx="9"
+          ry="13"
+          fill="#46334b"
+        />
+
+        <ellipse
+          cx="131"
+          cy="80"
+          rx="9"
+          ry="13"
+          fill="#46334b"
+        />
+
+        <circle
+          cx="51"
+          cy="108"
+          r="13"
+          fill="#ffa1ab"
+        />
+
+        <circle
+          cx="149"
+          cy="108"
+          r="13"
+          fill="#ffa1ab"
+        />
+
+        <path
+          d="M65 112 Q100 173 135 112"
+          fill="#a53e61"
+          stroke="#46334b"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+
+      </svg>
+
+      <!-- ゲーム終了後の結果 -->
+      <div
+        id="result"
+        class="result"
+        role="status"
+        hidden
+      >
+
+        <p class="result-score">
+          <span id="result-count">0</span>
+          <ruby>問<rt>もん</rt></ruby>できました！
+        </p>
+
+        <p class="congratulations">
+          おめでとう！
+        </p>
+
+      </div>
+
+      <!-- ゲームスタート -->
+      <button
+        id="start"
+        type="button"
+      >
+        ゲームスタート
+      </button>
+
+      <!-- 準備中メッセージ -->
+      <p
+        id="setup"
+        class="hint"
+        role="status"
+      ></p>
+
+    </section>
+
+
+    <!-- =====================================
+         画面② ゲーム画面
+    ====================================== -->
+
+    <section
+      id="game"
+      class="game"
+      hidden
+      aria-labelledby="rule"
+    >
+
+      <!-- 左半分 -->
+      <div class="words">
+
+        <!-- ルール -->
+        <h2 id="rule">
+          まねをしてみよう！
+        </h2>
+
+        <!-- 正解数 -->
+        <p
+          id="score"
+          class="score"
+        >
+          0問正解
+        </p>
+
+        <!-- お題 -->
+        <p
+          id="prompt"
+          class="prompt"
+          aria-live="polite"
+        ></p>
+
+        <!-- イラスト -->
+        <div class="illustration-area">
+
+          <canvas
+            id="topic-image"
+            class="topic-image"
+            width="560"
+            height="260"
+            role="img"
+            aria-label="お題のイラスト"
+            hidden
+          ></canvas>
+
+        </div>
+
+        <!-- カウントダウン -->
+        <div class="timer-area">
+
+          <p
+            id="timer"
+            class="timer"
+            role="timer"
+            hidden
+          >
+            10
+          </p>
+
+        </div>
+
+        <!-- 正解時の表示 -->
+        <div
+          id="mark"
+          class="mark"
+          role="status"
+          hidden
+        >
+          できたね！
+        </div>
+
+        <!-- ポーズのヒント -->
+        <p
+          id="guide"
+          class="hint"
+          role="status"
+        ></p>
+
+        <!-- ゲーム終了ボタン -->
+        <button
+          id="back"
+          class="finish-button"
+          type="button"
+        >
+          ゲームおわり！
+        </button>
+
+      </div>
+
+
+      <!-- 右半分 カメラ -->
+      <div class="camera">
+
+        <video
+          id="video"
+          autoplay
+          playsinline
+          muted
+          aria-label="カメラの映像"
+        ></video>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>
